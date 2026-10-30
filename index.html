@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Parth Bhalala — UI/UX Designer</title>
+    <meta name="description" content="Parth Bhalala — UI/UX designer and Computer Engineering student in Mumbai, designing clear, usable digital products." />
+    <link rel="icon" type="image/png" href="/images/tEtevi8JenLoBT4YdyPpWydOJg.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:opsz,wght@14..32,400..700&family=Just+Me+Again+Down+Here&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preload" href="/fonts/flux-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      // Apply the saved (or system) theme before first paint to avoid a light flash
+      try {
+        var t = localStorage.getItem('theme')
+        if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark')
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

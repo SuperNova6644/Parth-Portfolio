@@ -1,0 +1,50 @@
+// "Project snapshot" details shown on each case study page.
+// QR Attendance uses the details from the project screenshot; palettes / fonts for the others are
+// placeholders — update them to match your Figma files.
+export const CASE_OVERVIEW = {
+  'qr-attendance': {
+    tools: ['Figma'],
+    stat: { label: 'Time Duration', value: '2 months' },
+    role: 'Leading a team of 4 people',
+    teamExtra: 3,
+    platforms: ['mobile', 'desktop'],
+    platformLabel: 'Mobile & Desktop',
+    domains: ['Education'],
+    palette: ['#0b1f44', '#1b4f9c', '#4a86d4', '#6d7aa8', '#ffffff'],
+    paletteNote: 'Muted blue to match the CSI colour scheme',
+    font: 'Geograph',
+  },
+  metroflow: {
+    tools: ['Figma'],
+    stat: { label: 'Core Features', value: '4 features' },
+    role: 'Product design, end to end',
+    platforms: ['mobile'],
+    platformLabel: 'Mobile',
+    domains: ['Transport'],
+    palette: ['#111212', '#1d3557', '#36c5f0', '#e1e7ef', '#ffffff'],
+    paletteNote: 'Clear, high-contrast colours for quick glances on the move',
+    font: 'Inter',
+  },
+  'hackathon-platform': {
+    tools: ['Figma'],
+    stat: { label: 'Platform Areas', value: '3 areas' },
+    role: 'UI/UX for platform & website',
+    platforms: ['desktop', 'mobile'],
+    platformLabel: 'Web & Mobile',
+    domains: ['Events', 'Community'],
+    palette: ['#111212', '#2a2a6e', '#ecb22e', '#f5dda1', '#ffffff'],
+    paletteNote: 'Energetic accents for an event that should feel exciting',
+    font: 'Inter',
+  },
+  'ayur-sutra': {
+    tools: ['Figma'],
+    stat: { label: 'User Journeys', value: '3 journeys' },
+    role: 'UI/UX design, wireframes to hi-fi',
+    platforms: ['mobile'],
+    platformLabel: 'Mobile',
+    domains: ['Wellness', 'Health'],
+    palette: ['#2f3e2c', '#6b8f5e', '#c9a96e', '#f3ead8', '#ffffff'],
+    paletteNote: 'Earthy, calm tones inspired by Ayurveda',
+    font: 'Inter',
+  },
+}

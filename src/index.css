@@ -1,0 +1,243 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Flux Variable";
+  src: url("/fonts/flux-variable.woff2") format("woff2");
+  font-weight: 1000;
+  font-style: normal;
+  font-display: block;
+}
+
+@theme {
+  --color-ink: #111212;
+  --color-cyan: #36c5f0;
+  --color-sky: #a4e5f8;
+  --color-yellow: #ecb22e;
+  --color-pink: #e01e5a;
+  --color-blush: #fabed1;
+  --color-green: #2fbc81;
+  --color-mint: #a1dfc5;
+  --color-cream: #f5dda1;
+  --color-brown: #522e29;
+  --color-chip: #ededed;
+  --color-rule: #c6c6c7;
+  --color-tick: #aaabab;
+  --color-muted: #767777;
+  --color-onaccent: #111212;
+
+  --font-flux: "Flux Variable", sans-serif;
+  --font-display: "Inter", "Inter Placeholder", sans-serif;
+  --font-mono: "DM Mono", monospace;
+  --font-hand: "Just Me Again Down Here", cursive;
+
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 810px;
+  --breakpoint-lg: 1200px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+}
+
+/* Dark theme: same tokens, new values. Accent colours (cyan, yellow, pink, green, brown) stay the same. */
+:root {
+  --grid-line: #ededed;
+  --grid-minor: #f4f4f4;
+  --card-ink: #111212;
+}
+html.dark {
+  color-scheme: dark;
+  --color-ink: #ececec;
+  --color-white: #121313;
+  --color-chip: #26292a;
+  --color-rule: #3a3d3e;
+  --color-tick: #6c7070;
+  --color-muted: #9a9da0;
+  --color-sky: #12394a;
+  --color-cream: #3d3216;
+  --color-mint: #163a2d;
+  --color-blush: #4a1f2e;
+  --grid-line: #1e2122;
+  --grid-minor: #181a1b;
+  --card-ink: #262a2b;
+}
+
+/* Circular reveal when switching theme (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+  body {
+    margin: 0;
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-variation-settings: "opsz" 32;
+    overflow-x: hidden;
+  }
+  img {
+    display: block;
+    max-width: none;
+  }
+  ::selection {
+    background: var(--color-cyan);
+    color: var(--color-ink);
+  }
+}
+
+/* The custom "YOU" cursor replaces the system pointer on mouse devices */
+@media (pointer: fine) {
+  html.has-cursor,
+  html.has-cursor * {
+    cursor: none !important;
+  }
+}
+
+@layer components {
+  /* 100px paper grid that runs behind every page */
+  .paper-grid {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 100px 100px;
+    background-position: -1px -1px;
+  }
+  .paper-grid-80 {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 80px 80px;
+    background-position: -1px -1px;
+  }
+
+  .t-flux {
+    font-family: var(--font-flux);
+    font-weight: 1000;
+    text-transform: uppercase;
+    font-variation-settings: normal;
+  }
+  .t-mono {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    text-transform: uppercase;
+    font-variation-settings: normal;
+  }
+  .t-hand {
+    font-family: var(--font-hand);
+    font-weight: 400;
+    font-variation-settings: normal;
+  }
+  .t-display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-variation-settings: "opsz" 32;
+  }
+
+  /* Type scale taken from the reference (desktop / mobile) */
+  .ty-hero {
+    font-size: 150px;
+    line-height: 120px;
+    letter-spacing: -0.025em;
+  }
+  .ty-big {
+    font-size: 120px;
+    line-height: 96px;
+    letter-spacing: -0.025em;
+  }
+  .ty-68 {
+    font-size: 68px;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+  .ty-40 {
+    font-size: 40px;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+  }
+  .ty-p16 {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .ty-m16 {
+    font-size: 16px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .ty-m14 {
+    font-size: 14px;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  @media (max-width: 1199.98px) {
+    .ty-hero {
+      font-size: 120px;
+      line-height: 96px;
+    }
+    .ty-big {
+      font-size: 96px;
+      line-height: 78px;
+    }
+    .ty-68 {
+      font-size: 52px;
+    }
+  }
+  @media (max-width: 809.98px) {
+    .ty-hero {
+      font-size: 80px;
+      line-height: 64px;
+    }
+    .ty-big {
+      font-size: 56px;
+      line-height: 44.8px;
+    }
+    .ty-68 {
+      font-size: 32px;
+    }
+    .ty-40 {
+      font-size: 25px;
+    }
+    .ty-p16 {
+      font-size: 14px;
+    }
+    .ty-m16 {
+      font-size: 14px;
+    }
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes chevron-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+.animate-spin-slow {
+  animation: spin-slow 6s linear infinite;
+}
+.animate-caret {
+  animation: caret-blink 0.9s steps(1) infinite;
+}
